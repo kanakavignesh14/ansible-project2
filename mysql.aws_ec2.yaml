@@ -1,0 +1,25 @@
+# it dynamically recives detalis of IP address of servers it won't create them,.
+plugin: amazon.aws.aws_ec2
+regions:
+- us-east-1
+filters:
+  tag:Name: frontend
+  instance-state-name : running
+hostnames:
+  - private-ip-address
+compose:
+  # This sets the `ansible_host` variable to connect with the private IP address without changing the hostname.
+  ansible_host: private_ip_address
+keyed_groups:
+  # add hosts to tag_Name_value groups for each aws_ec2 host's tags.Name variable.
+  - key: tags.Name
+    prefix: "dynamic" # dynamic_frontend
+    separator: "_"
+
+    # it will create group like  dynamic_frontend
+    #under it all IP's.  ----> now take this dynamic_frontend and keep it requioed service config file ----> eg: mysql
+ #-name: setup mysql server
+  #hosts: KEEP HERE. --->  dynamic_frontend
+  #become: yes
+  #tasks:
+ # - name
